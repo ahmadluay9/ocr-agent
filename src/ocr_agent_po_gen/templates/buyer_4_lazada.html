@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 7mm 7mm 10mm 7mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+    color: #000;
+    font-size: 8.2pt;
+  }
+
+  .header-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1.5pt solid #000;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+  }
+  .header-tbl td {
+    vertical-align: bottom;
+    padding-bottom: 4pt;
+  }
+  .lazada-logo {
+    height: 36pt;
+  }
+  .entity-mid {
+    text-align: center;
+    font-size: 9.5pt;
+    padding-bottom: 10pt;
+  }
+  .addr-right {
+    text-align: right;
+    font-size: 7.4pt;
+    line-height: 1.38;
+  }
+
+  .po-title {
+    text-align: center;
+    font-size: 14.5pt;
+    font-weight: 400;
+    margin: 6pt 0 4pt 0;
+    letter-spacing: 0.3pt;
+  }
+  .barcode-wrap {
+    text-align: center;
+    margin-bottom: 6pt;
+  }
+  .barcode-wrap img {
+    height: 40pt;
+    width: 150pt;
+  }
+
+  .meta-block {
+    margin-left: 28pt;
+    margin-bottom: 6pt;
+    font-size: 7.8pt;
+    line-height: 1.45;
+  }
+  .meta-block .lbl {
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .addr-split {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+  }
+  .addr-split td {
+    width: 48%;
+    vertical-align: top;
+    border-top: 1.1pt solid #000;
+    border-bottom: 1.1pt solid #000;
+    padding: 5pt 4pt 6pt 4pt;
+  }
+  .addr-split td.spacer {
+    width: 4%;
+    border: none;
+  }
+  .addr-hdr {
+    font-weight: 700;
+    font-size: 8.2pt;
+    margin-bottom: 5pt;
+  }
+  .addr-body {
+    font-size: 6.8pt;
+    line-height: 1.42;
+    min-height: 30pt;
+  }
+  .addr-phone {
+    margin-top: 5pt;
+    font-size: 6.8pt;
+  }
+  .addr-phone strong {
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .section-hdr {
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 6pt 0 6pt 0;
+  }
+
+  .items-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.9pt solid #000;
+    font-size: 6.7pt;
+    margin-bottom: 10pt;
+  }
+  .items-tbl thead {
+    display: table-header-group;
+  }
+  .items-tbl th,
+  .items-tbl td {
+    border: 0.8pt solid #000;
+    padding: 3pt 2.5pt;
+    vertical-align: top;
+  }
+  .items-tbl thead th {
+    background-color: #000;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    font-size: 6.5pt;
+    line-height: 1.25;
+  }
+  .items-tbl tbody tr {
+    break-inside: avoid;
+  }
+  .items-tbl .sku-cell {
+    word-break: break-all;
+  }
+  .items-tbl .r { text-align: right; white-space: nowrap; }
+  .items-tbl .total-row td {
+    font-weight: 700;
+    font-size: 6.8pt;
+    padding: 4pt 2.5pt;
+    white-space: nowrap;
+  }
+
+  .sig-row {
+    width: 100%;
+    border-collapse: collapse;
+    margin-left: 34pt;
+    margin-bottom: 6pt;
+    font-size: 7.8pt;
+    break-inside: avoid;
+  }
+  .sig-row td {
+    width: 50%;
+    padding: 3pt 0;
+    vertical-align: top;
+  }
+
+  .req-block {
+    font-size: 7.5pt;
+    line-height: 1.32;
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+  .req-block p {
+    margin: 2pt 0;
+  }
+
+  .page2-billing {
+    break-before: page;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    padding-top: 4pt;
+  }
+  .page2-billing p {
+    margin: 0 0 8pt 0;
+  }
+  .no-sig {
+    font-weight: 700;
+    margin-left: 110pt;
+    margin-top: 4pt;
+    font-size: 8pt;
+  }
+</style>
+</head>
+<body>
+
+<table class="header-tbl">
+  <tr>
+    <td style="width:30%;"><img class="lazada-logo" src="{{ assets.buyer4_logo }}" alt="Megaza"></td>
+    <td style="width:34%;" class="entity-mid">PT. Mega Belanja Nusantara</td>
+    <td style="width:36%;" class="addr-right">
+      Menara Plaza Contoh 12th &amp; 14th Floor<br>
+      Jalan Jend. Niaga Fiktif Kav 99, RT.01/RW.02<br>
+      Karya Selatan, Niaga Baru,<br>
+      Kota Jakarta Contoh, 12004<br>
+      DKI Jakarta
+    </td>
+  </tr>
+</table>
+
+<div class="po-title">PURCHASE ORDER</div>
+<div class="barcode-wrap">
+  <img src="{{ barcode_uri }}" alt="{{ po.po_number }}">
+</div>
+
+<div class="meta-block">
+  <div><span class="lbl">Purchase Order Number:</span> {{ po.po_number }}</div>
+  <div><span class="lbl">Supplier Name:</span> {{ po.supplier_name }}</div>
+  <div><span class="lbl">Supplier Contact Name:</span> {{ po.supplier_contact_name }}</div>
+  <div><span class="lbl">PO Note to Supplier:</span> {{ po.po_note }}</div>
+  <div><span class="lbl">Order Date:</span> {{ po.order_date_str }}</div>
+  <div><span class="lbl">Delivery Date:</span> {{ po.delivery_date_str }}</div>
+  <div><span class="lbl">Payment Term:</span> {{ po.payment_term }}</div>
+  <div><span class="lbl">Delivery Method:</span> {{ po.delivery_method }}</div>
+  <div><span class="lbl">Logistic Type:</span> {{ po.logistic_type }}</div>
+  <div><span class="lbl">Consignment / Outright:</span> {{ po.consignment_outright }}</div>
+  <div><span class="lbl">Seller name:</span> {{ po.seller_name }}</div>
+</div>
+
+<table class="addr-split">
+  <tr>
+    <td>
+      <div class="addr-hdr">SUPPLIER ADDRESS</div>
+      <div class="addr-body">
+        {{ po.supplier_addr_line1 }}<br>
+        {{ po.supplier_addr_line2 }}
+      </div>
+      <div class="addr-phone"><strong>Contact Phone:</strong> {{ po.supplier_phone }}</div>
+    </td>
+    <td class="spacer"></td>
+    <td>
+      <div class="addr-hdr">DELIVERY ADDRESS</div>
+      <div class="addr-body">
+        PT. Mega Belanja Nusantara<br>
+        {{ po.delivery_wh_name }}<br>
+        {% for line in po.delivery_addr_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+      </div>
+      <div class="addr-phone"><strong>Contact Phone:</strong> {{ po.delivery_phone }}</div>
+    </td>
+  </tr>
+</table>
+
+<div class="section-hdr">Order Details</div>
+
+<table class="items-tbl">
+  <thead>
+    <tr>
+      <th style="width:3%;">#</th>
+      <th style="width:12%;">Fulfillment SKU</th>
+      <th style="width:8.5%;">Supplier<br>SKU</th>
+      <th style="width:7.5%;">Inbound<br>Ban</th>
+      <th style="width:14%;">Description</th>
+      <th style="width:9%;">Variation</th>
+      <th style="width:7.5%;">Quantity</th>
+      <th style="width:9.5%;">Unit Cost<br>excl. Tax<br>(IDR)</th>
+      <th style="width:6%;">Tax %</th>
+      <th style="width:9.5%;">Unit Cost<br>incl. Tax<br>(IDR)</th>
+      <th style="width:13.5%;">Total cost incl. Tax<br>(IDR)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in po['items'] %}
+    <tr>
+      <td>{{ item.no }}</td>
+      <td class="sku-cell">{{ item.fulfillment_sku }}</td>
+      <td class="sku-cell">{{ item.supplier_sku }}</td>
+      <td>{{ item.inbound_ban }}</td>
+      <td>{{ item.description }}</td>
+      <td>{{ item.variation }}</td>
+      <td>{{ item.qty }}</td>
+      <td>{{ item.unit_cost_ex_en }}</td>
+      <td>{{ item.tax_pct }}</td>
+      <td>{{ item.unit_cost_inc_en }}</td>
+      <td>{{ item.total_cost_inc_en }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="total-row">
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Total</td>
+      <td>{{ po.total_qty }}</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>{{ po.grand_total_str }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="sig-row">
+  <tr>
+    <td>Issued By:{{ po.issued_by }}</td>
+    <td>Approved By:</td>
+  </tr>
+  <tr>
+    <td>Date:{{ po.order_date_str }}</td>
+    <td>Date:</td>
+  </tr>
+</table>
+
+<div class="req-block">
+  <p style="margin-bottom:8pt;">Hardcopy Invoice submission Requirements</p>
+  <p>How to prepare your physical invoice stack send in an envelope:</p>
+  <p>1. Invoice must be first page</p>
+  <p>2. If supporting documents required, staple (clip) the supporting document to the invoice ensuring the invoice is first page</p>
+  <p>3. DO NOT staple (clip) multiples invoices together</p>
+  <p>4. If a supporting document is for more than 1 invoice, clip a copy to each invoice that is supported</p>
+  <p>5. MUST include &ldquo;Attention To&rdquo; Line on Envelope</p>
+  <p>6. DO NOT send ripped, torn, or damaged documents</p>
+</div>
+
+<div class="page2-billing">
+  <p>
+    Billing Submission Address:<br>
+    PT Arsip Dokumen Fiktif Indonesia<br>
+    Attention: PT MEGA BELANJA NUSANTARA ID00<br>
+    Kawasan Niaga Contoh, Sektor V, Blok A/10 Kota Mandiri, Banten 15004<br>
+    Billing Submission Schedule : Monday to Friday, 10:00 &ndash; 17:00
+  </p>
+  <p>
+    Payment Schedule : every Friday; advanced to last working day if Friday is non-working day<br>
+    Payment Terms D-0 starting from submission on working day
+  </p>
+  <p style="margin-bottom:2pt;">
+    Billing Helpdesk : Inquiry.IDMGZ@care.megaza.com; ap.invoice@megaza.co.id
+  </p>
+  <div class="no-sig">This computer generated document bears no signature.</div>
+</div>
+
+</body>
+</html>

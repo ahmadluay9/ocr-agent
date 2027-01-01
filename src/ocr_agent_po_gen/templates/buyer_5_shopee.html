@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm 6mm 14mm 6mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 9pt;
+      color: #000;
+      padding-left: 110pt;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+    color: #000;
+    font-size: 7.8pt;
+  }
+
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10pt;
+    margin-bottom: 12pt;
+  }
+  .shopee-logo {
+    height: 44pt;
+    border: 0.4pt solid #e0e0e0;
+  }
+  .po-heading {
+    font-size: 16pt;
+    font-weight: 700;
+    margin-top: 8pt;
+  }
+
+  .top-meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12pt;
+    font-size: 7.8pt;
+  }
+  .top-meta td {
+    vertical-align: top;
+    padding: 2pt 3pt;
+  }
+  .top-meta .lbl {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .info-split {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16pt;
+  }
+  .info-split > tbody > tr > td {
+    vertical-align: top;
+    padding: 0;
+  }
+  .info-split td.col-l { width: 51%; padding-right: 6pt; }
+  .info-split td.col-r { width: 49%; padding-left: 6pt; }
+
+  .sec-bar {
+    background-color: #0d0745;
+    color: #fff;
+    font-weight: 700;
+    font-size: 9.5pt;
+    text-align: center;
+    padding: 4pt 6pt;
+    margin-bottom: 4pt;
+  }
+
+  .kv {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+  }
+  .kv td {
+    padding: 2.5pt 2pt;
+    vertical-align: top;
+    line-height: 1.3;
+  }
+  .kv .k {
+    font-weight: 700;
+    width: 44%;
+  }
+  .kv .v {
+    width: 56%;
+  }
+
+  .items-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.8pt solid #000;
+    font-size: 6.7pt;
+    margin-bottom: 3pt;
+    table-layout: fixed;
+  }
+  .items-tbl thead {
+    display: table-header-group;
+  }
+  .items-tbl th,
+  .items-tbl td {
+    border: 0.75pt solid #000;
+    padding: 3pt 2pt;
+    text-align: center;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .items-tbl thead th {
+    font-weight: 700;
+    font-size: 6.5pt;
+    line-height: 1.2;
+  }
+  .items-tbl tbody tr {
+    break-inside: avoid;
+  }
+  .sku-break {
+    word-break: break-all;
+  }
+
+  .total-line {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 7.5pt;
+    font-weight: 700;
+    margin-bottom: 16pt;
+  }
+  .total-line td {
+    padding: 2pt 2pt;
+    text-align: center;
+  }
+
+  .terms-p1 {
+    font-size: 7.7pt;
+    line-height: 1.55;
+    margin-top: 8pt;
+  }
+  .terms-title {
+    font-weight: 700;
+    margin-bottom: 4pt;
+  }
+  .terms-p1 p {
+    margin: 3pt 0;
+  }
+
+  .page2-wrap {
+    break-before: page;
+    font-size: 7.7pt;
+    line-height: 1.5;
+  }
+  .page2-wrap p {
+    margin: 2pt 0;
+  }
+
+  .sig-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 135pt;
+    font-size: 7.8pt;
+  }
+  .sig-grid td {
+    vertical-align: top;
+    padding: 5pt 2pt;
+  }
+  .sig-lbl {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sig-img {
+    height: 52pt;
+    margin-top: 2pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-brand">
+  <img class="shopee-logo" src="{{ assets.buyer5_logo }}" alt="Pasarku">
+  <div class="po-heading">PURCHASE ORDER</div>
+</div>
+
+<table class="top-meta">
+  <tr>
+    <td class="lbl" style="width:20%;">Entity</td>
+    <td style="width:33%;">PT Pasar Kilau Indonesia</td>
+    <td class="lbl" style="width:20%;">Nomor Purchase Order</td>
+    <td style="width:27%;">{{ po.po_number }}</td>
+  </tr>
+  <tr>
+    <td class="lbl" rowspan="3">Alamat Pasarku (Kantor)</td>
+    <td rowspan="3" style="line-height:1.35;">
+      Menara Kilau Sentosa, 10th Floor, Jl. Niaga Raya Fiktif Blok B No. 12, Kel. Karya Indah, Kec. Sentral Bisnis, Kota Jakarta Contoh, DKI Jakarta, 12005
+    </td>
+    <td class="lbl">Tipe Pembelian</td>
+    <td>{{ po.tipe_pembelian }}</td>
+  </tr>
+  <tr>
+    <td class="lbl">Tanggal Pembelian</td>
+    <td>{{ po.tanggal_pembelian }}</td>
+  </tr>
+  <tr>
+    <td class="lbl">Tanggal Pengiriman</td>
+    <td>{{ po.tanggal_pengiriman }}</td>
+  </tr>
+</table>
+
+<table class="info-split">
+  <tbody>
+    <tr>
+      <td class="col-l">
+        <div class="sec-bar">Informasi Pembeli</div>
+        <table class="kv">
+          <tr><td class="k">NPWP Pasarku</td><td class="v">02.345.678.9-005.000</td></tr>
+          <tr><td class="k">Alamat Pasarku (Gudang)</td><td class="v">{{ po.warehouse_address }}</td></tr>
+          <tr><td class="k">Warehouse ID</td><td class="v">{{ po.warehouse_id }}</td></tr>
+          <tr><td class="k">Nomor Telepon Gudang</td><td class="v">{{ po.warehouse_phone }}</td></tr>
+          <tr><td class="k">Email PIC Pasarku (Sourcing)</td><td class="v">{{ po.pic_sourcing }}</td></tr>
+          <tr><td class="k">Email PIC Pasarku (Category)</td><td class="v">{{ po.pic_category }}</td></tr>
+          <tr><td class="k">Ketentuan Pembayaran</td><td class="v">{{ po.ketentuan_pembayaran }}</td></tr>
+          <tr><td class="k">Mata Uang</td><td class="v">{{ po.mata_uang }}</td></tr>
+        </table>
+      </td>
+      <td class="col-r">
+        <div class="sec-bar">Informasi Pemasok</div>
+        <table class="kv">
+          <tr><td class="k">Nama Pemasok</td><td class="v">{{ po.supplier_name }}</td></tr>
+          <tr><td class="k">Alamat Supplier</td><td class="v">{{ po.supplier_address }}</td></tr>
+          <tr><td class="k">Nomor Telepon Pemasok</td><td class="v">{{ po.supplier_phone }}</td></tr>
+          <tr><td class="k">Email Pemasok</td><td class="v">{{ po.supplier_email }}</td></tr>
+          <tr><td class="k">Negara Pemasok</td><td class="v">{{ po.supplier_country }}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="items-tbl">
+  <thead>
+    <tr>
+      <th style="width:3.2%;">No.</th>
+      <th style="width:8.6%;">Nomor SKU<br>Pasarku</th>
+      <th style="width:8.5%;">Nomor SKU<br>Pemasok</th>
+      <th style="width:7.2%;">Barcode</th>
+      <th style="width:12.5%;">Nama Produk</th>
+      <th style="width:7.8%;">Nama Model</th>
+      <th style="width:6.2%;">Jumlah<br>(unit)</th>
+      <th style="width:5%;">Unit</th>
+      <th style="width:7.2%;">Jumlah (pcs)</th>
+      <th style="width:8.8%;">Harga<br>Sebelum<br>Pajak (unit)</th>
+      <th style="width:4.5%;">Pajak</th>
+      <th style="width:8.8%;">Harga<br>Sesudah<br>Pajak (unit)</th>
+      <th style="width:11.7%;">Subtotal<br>Sesudah<br>Pajak</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in po['items'] %}
+    <tr>
+      <td>{{ item.no }}</td>
+      <td class="sku-break">{{ item.buyer_sku }}</td>
+      <td class="sku-break">{{ item.supplier_sku }}</td>
+      <td class="sku-break">{{ item.barcode }}</td>
+      <td>{{ item.product_name }}</td>
+      <td>{{ item.model_name }}</td>
+      <td>{{ item.qty_unit }}</td>
+      <td>{{ item.unit }}</td>
+      <td>{{ item.qty_pcs }}</td>
+      <td>{{ item.price_ex_str }}</td>
+      <td>{{ item.tax_pct }}</td>
+      <td>{{ item.price_inc_str }}</td>
+      <td>{{ item.subtotal_inc_str }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<table class="total-line">
+  <tr>
+    <td style="width:22%; text-align:right; padding-right:10pt;">Total Pembelian</td>
+    <td style="width:36%;"></td>
+    <td style="width:10%;">{{ po.total_pcs }}</td>
+    <td style="width:20%;"></td>
+    <td style="width:12%;">{{ po.grand_total_str }}</td>
+  </tr>
+</table>
+
+<div class="terms-p1">
+  <div class="terms-title">Syarat dan Ketentuan</div>
+  <p>1. Untuk perubahan jadwal pengiriman, konfirmasi harus diberikan H-1 pukul 16:00 kepada tim Pasarku</p>
+  <p>2. Tagihan/invoice yang dikirimkan harus sesuai dengan harga yang telah disetujui pada PO ini</p>
+</div>
+
+<div class="page2-wrap">
+  <p>3. Tagihan/invoice yang dikirimkan harus sesuai dengan jumlah yang diterima melalui Tanda Terima Barang dari Gudang Pasarku</p>
+  <p>4. Tagihan/Invoice harus dilengkapi (namun tidak terbatas pada) Purchase Order, Surat Jalan, Tanda Terima Barang, Nomor rekening Bank dan Faktur Pajak</p>
+
+  <table class="sig-grid">
+    <tr>
+      <td style="width:22%;"></td>
+      <td style="width:33%;"></td>
+      <td class="sig-lbl" style="width:26%;">Tanggal</td>
+      <td style="width:19%;">{{ po.tanggal_ttd }}</td>
+    </tr>
+    <tr>
+      <td class="sig-lbl" style="padding-top:16pt;">Disetujui Oleh</td>
+      <td rowspan="2" style="padding-top:10pt;">
+        <img class="sig-img" src="{{ assets.buyer5_signature }}" alt="Signature">
+      </td>
+      <td class="sig-lbl" style="padding-top:16pt;">Tanggal Penerimaan Barang</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="sig-lbl" style="padding-top:26pt;">Disiapkan Oleh</td>
+      <td class="sig-lbl" style="padding-top:4pt;">Tanda Tangan (Pengirim)</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="sig-lbl">Diterima Oleh</td>
+      <td></td>
+      <td class="sig-lbl">Tanda Tangan (Gudang)</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="sig-lbl">Tanda Tangan Pemasok</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="sig-lbl">Tanda Tangan Pembeli</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

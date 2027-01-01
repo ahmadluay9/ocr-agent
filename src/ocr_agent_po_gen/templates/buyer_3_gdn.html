@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 7mm 6mm 10mm 6mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+    color: #000;
+    font-size: 8.5pt;
+  }
+
+  .top-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4pt;
+  }
+  .top-table td {
+    vertical-align: top;
+  }
+  .gdn-logo {
+    height: 44pt;
+    margin-top: 6pt;
+  }
+  .doc-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10pt;
+  }
+  .meta-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+  }
+  .meta-tbl td {
+    padding: 1.5pt 2pt;
+    vertical-align: top;
+  }
+  .meta-tbl .k { width: 41%; }
+  .meta-tbl .sep { width: 5%; text-align: center; }
+  .meta-tbl .v { width: 54%; }
+
+  /* Main 2-column bordered info box */
+  .info-box {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.9pt solid #000;
+    margin-bottom: 8pt;
+    font-size: 8.3pt;
+  }
+  .info-box > tbody > tr > td {
+    width: 50%;
+    vertical-align: top;
+    border: 0.9pt solid #000;
+    padding: 4pt 5pt 5pt 5pt;
+  }
+  .sec-title {
+    font-weight: 700;
+    font-size: 9.2pt;
+    margin-bottom: 6pt;
+  }
+  .sub-kv {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+  .sub-kv td {
+    padding: 1.5pt 1pt;
+    vertical-align: top;
+    line-height: 1.28;
+  }
+  .sub-kv .k { width: 40%; }
+  .sub-kv .sep { width: 6%; text-align: center; }
+  .sub-kv .v { width: 54%; }
+  .sub-title-inline {
+    font-weight: 700;
+    font-size: 9pt;
+    padding-top: 3pt;
+    padding-bottom: 4pt;
+  }
+
+  /* Items table */
+  .items-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.9pt solid #000;
+    font-size: 8pt;
+  }
+  .items-tbl th,
+  .items-tbl td {
+    border: 0.8pt solid #000;
+    padding: 2pt 3.2pt;
+    vertical-align: middle;
+  }
+  .items-tbl tbody.summary-group {
+    break-inside: avoid;
+  }
+  .items-tbl thead th {
+    font-weight: 400;
+    text-align: left;
+    font-size: 8.6pt;
+  }
+  .items-tbl tbody td {
+    font-size: 7.8pt;
+  }
+  .items-tbl .c { text-align: center; }
+  .items-tbl .r { text-align: right; white-space: nowrap; }
+  .items-tbl .l { text-align: left; }
+  .items-tbl .sum-label {
+    font-size: 8.6pt;
+    border-bottom: none;
+    border-top: none;
+    border-right: none;
+    padding: 2pt 4pt;
+  }
+  .items-tbl .sum-val {
+    font-size: 8.6pt;
+    border-bottom: none;
+    border-top: none;
+    border-left: none;
+    text-align: right;
+    padding: 2pt 4pt;
+    white-space: nowrap;
+  }
+  .items-tbl tr.sum-first td {
+    border-top: 0.8pt solid #000;
+  }
+  .items-tbl tr.sum-last td {
+    border-bottom: 0.8pt solid #000;
+  }
+  .desc-cell {
+    vertical-align: top !important;
+    font-size: 8.6pt !important;
+    padding: 3pt 4pt !important;
+  }
+  .note-cell {
+    height: 18pt;
+    vertical-align: top !important;
+    font-size: 8.5pt !important;
+    padding: 2.5pt 4pt !important;
+  }
+
+  .sig-section {
+    margin-top: 8pt;
+    break-inside: avoid;
+    font-size: 8.6pt;
+  }
+  .sig-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22pt;
+  }
+  .sig-tbl td {
+    width: 50%;
+    vertical-align: top;
+  }
+  .creator-line {
+    font-weight: 700;
+    margin-bottom: 12pt;
+  }
+  .creator-line span {
+    display: inline-block;
+    min-width: 90pt;
+  }
+  .disclaimer {
+    font-weight: 700;
+    font-size: 8.8pt;
+  }
+</style>
+</head>
+<body>
+
+<table class="top-table">
+  <tr>
+    <td style="width:50%;">
+      <img class="gdn-logo" src="{{ assets.buyer3_logo }}" alt="CND Cakrawala Niaga Digital">
+    </td>
+    <td style="width:50%;">
+      <div class="doc-title">{{ po.title }}</div>
+      <table class="meta-tbl">
+        <tr><td class="k">Date</td><td class="sep">:</td><td class="v">{{ po.date_str }}</td></tr>
+        <tr><td class="k">P.O. Number</td><td class="sep">:</td><td class="v">{{ po.po_number }}</td></tr>
+        <tr><td class="k">Cetakan</td><td class="sep">:</td><td class="v">{{ po.cetakan }}</td></tr>
+        <tr><td class="k">Currency</td><td class="sep">:</td><td class="v">{{ po.currency }}</td></tr>
+        <tr><td class="k">Page</td><td class="sep">:</td><td class="v">1 / 1</td></tr>
+        <tr><td class="k">Purchasing Group</td><td class="sep">:</td><td class="v">{{ po.purchasing_group }}</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<table class="info-box">
+  <tbody>
+    <tr>
+      <td>
+        <div class="sec-title">SUPPLIER</div>
+        <table class="sub-kv" style="margin-top:8pt;">
+          <tr><td class="k">Name</td><td class="sep">:</td><td class="v">{{ po.supplier_name }}</td></tr>
+          <tr>
+            <td class="k">Address</td><td class="sep">:</td>
+            <td class="v">{% for line in po.supplier_address_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          </tr>
+          <tr><td class="k" style="padding-top:8pt;">City</td><td class="sep" style="padding-top:8pt;">:</td><td class="v" style="padding-top:8pt;">{{ po.supplier_city }}</td></tr>
+          <tr><td class="k">Telepon / Fax</td><td class="sep">:</td><td class="v">{{ po.supplier_phone }}</td></tr>
+          <tr><td class="k">Contact Person</td><td class="sep">:</td><td class="v">{{ po.supplier_contact }}</td></tr>
+        </table>
+      </td>
+      <td>
+        <div class="sec-title">Ship To</div>
+        <table class="sub-kv" style="margin-top:8pt;">
+          <tr><td class="k">Name</td><td class="sep">:</td><td class="v">{{ po.ship_to_name }}</td></tr>
+          <tr>
+            <td class="k">Address</td><td class="sep">:</td>
+            <td class="v">{% for line in po.ship_to_address_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          </tr>
+          <tr><td class="k">City</td><td class="sep">:</td><td class="v">{{ po.ship_to_city }}</td></tr>
+          <tr><td class="k">Phone</td><td class="sep">:</td><td class="v"></td></tr>
+          <tr><td class="k">Contact</td><td class="sep">:</td><td class="v"></td></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <table class="sub-kv" style="margin-top:10pt;">
+          <tr><td class="k">Scheduled Delivery<br>Date</td><td class="sep">:</td><td class="v">{{ po.scheduled_delivery_str }}</td></tr>
+          <tr><td class="k">Terms of Payment</td><td class="sep">:</td><td class="v">{{ po.terms_of_payment }}</td></tr>
+          <tr><td class="k" style="padding-top:10pt;">Quotation Ref. Nr</td><td class="sep" style="padding-top:10pt;">:</td><td class="v" style="padding-top:10pt;">{{ po.quotation_ref }}</td></tr>
+        </table>
+      </td>
+      <td>
+        <div class="sec-title" style="margin-bottom:3pt;">Invoice Bill To</div>
+        <table class="sub-kv">
+          <tr><td class="k">Name</td><td class="sep">:</td><td class="v">PT. Cakrawala Niaga Digital Tbk.</td></tr>
+          <tr><td class="k">Address</td><td class="sep">:</td><td class="v">Jl. Perdagangan Contoh No. 45<br>Kota Nusantara 59003</td></tr>
+          <tr><td class="k">NPWP Number</td><td class="sep">:</td><td class="v">01.234.567.8-003.000</td></tr>
+        </table>
+        <div class="sub-title-inline">Invoice Send To</div>
+        <table class="sub-kv">
+          <tr><td class="k">Name</td><td class="sep">:</td><td class="v">PT. Cakrawala Niaga Digital Tbk.</td></tr>
+          <tr><td class="k">Address</td><td class="sep">:</td><td class="v">Jl. Keuangan Fiktif No. 10<br>RW.01 Kelurahan Karya Utama,<br>Kecamatan Niaga Pusat</td></tr>
+          <tr><td class="k">City</td><td class="sep">:</td><td class="v">JAKARTA CONTOH 10003</td></tr>
+          <tr><td class="k">Phone</td><td class="sep">:</td><td class="v">021-5550103</td></tr>
+          <tr><td class="k">Email</td><td class="sep">:</td><td class="v">AP-INVOICE@CND-<br>COMMERCE.COM</td></tr>
+          <tr><td class="k">Contact Person</td><td class="sep">:</td><td class="v">{{ po.ap_contact }}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="items-tbl">
+  <thead>
+    <tr>
+      <th style="width:4.5%;">No</th>
+      <th style="width:19.5%;">SKU</th>
+      <th style="width:23%;">Description</th>
+      <th style="width:6.5%;">Qty</th>
+      <th style="width:6.5%;">UoM</th>
+      <th style="width:11%;">Unit Price</th>
+      <th style="width:9.5%;">Disc.</th>
+      <th style="width:5.5%;">PPN</th>
+      <th style="width:14%;">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in po['items'] %}
+    <tr>
+      <td class="l">{{ item.no }}</td>
+      <td class="l">{{ item.sku }}</td>
+      <td class="l">{{ item.description }}</td>
+      <td class="r">{{ item.qty }}</td>
+      <td class="l">{{ item.uom }}</td>
+      <td class="r">{{ item.unit_price_en }}</td>
+      <td class="r">{{ item.disc_en }}</td>
+      <td class="r">{{ item.ppn }}</td>
+      <td class="r">{{ item.total_en }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tbody class="summary-group">
+    <tr>
+      <td colspan="3" style="border-right:none; font-size:8.5pt;">Total Qty</td>
+      <td class="r" style="border-left:none; font-size:8.5pt;">{{ po.total_qty }}</td>
+      <td colspan="3" class="sum-label" style="border-left:0.8pt solid #000;">Sub Total</td>
+      <td colspan="2" class="sum-val" style="border-right:0.8pt solid #000;">{{ po.subtotal_en }}</td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="3" class="desc-cell">DESCRIPTION :</td>
+      <td colspan="3" class="sum-label">Delivery Cost</td>
+      <td colspan="2" class="sum-val" style="border-right:0.8pt solid #000;">{{ po.delivery_cost_en }}</td>
+    </tr>
+    <tr>
+      <td colspan="3" class="sum-label">Tax</td>
+      <td colspan="2" class="sum-val" style="border-right:0.8pt solid #000;">{{ po.tax_en }}</td>
+    </tr>
+    <tr class="sum-last">
+      <td colspan="3" class="sum-label" style="border-bottom:0.8pt solid #000;">TOTAL</td>
+      <td colspan="2" class="sum-val" style="border-bottom:0.8pt solid #000; border-right:0.8pt solid #000;">{{ po.grand_total_en }}</td>
+    </tr>
+    <tr>
+      <td colspan="9" class="note-cell">Note :</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sig-section">
+  <table class="sig-tbl">
+    <tr>
+      <td>Created By*</td>
+      <td style="padding-left:60pt;">Approved By*</td>
+    </tr>
+  </table>
+  <div class="creator-line">
+    <span>{{ po.creator }}</span>
+    <span>{{ po.date_str }}</span>
+  </div>
+  <div class="disclaimer">*) Approved by system, signature not required</div>
+</div>
+
+</body>
+</html>
